@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crisis Communications Escalation Protocol</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #e74c3c, #f39c12, #f1c40f, #27ae60);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .step {
+            position: relative;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideIn 0.6s ease-out forwards;
+        }
+
+        .step:nth-child(1) { animation-delay: 0.2s; }
+        .step:nth-child(2) { animation-delay: 0.4s; }
+        .step:nth-child(3) { animation-delay: 0.6s; }
+        .step:nth-child(4) { animation-delay: 0.8s; }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .step-content {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .step:nth-child(odd) .step-content {
+            flex-direction: row;
+        }
+
+        .step:nth-child(even) .step-content {
+            flex-direction: row-reverse;
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 45%;
+            position: relative;
+            transition: all 0.3s ease;
+            border-left: 5px solid;
+        }
+
+        .step:nth-child(1) .step-card { border-left-color: #e74c3c; }
+        .step:nth-child(2) .step-card { border-left-color: #f39c12; }
+        .step:nth-child(3) .step-card { border-left-color: #f1c40f; }
+        .step:nth-child(4) .step-card { border-left-color: #27ae60; }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .step-number {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: white;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .step:nth-child(1) .step-number { background: #e74c3c; }
+        .step:nth-child(2) .step-number { background: #f39c12; }
+        .step:nth-child(3) .step-number { background: #f1c40f; }
+        .step:nth-child(4) .step-number { background: #27ae60; }
+
+        .when {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: inline-block;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .who {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .what {
+            color: #5a6c7d;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .severity-note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #856404;
+            font-style: italic;
+        }
+
+        .severity-note::before {
+            content: '⚠️ ';
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .step-content {
+                flex-direction: column !important;
+                align-items: flex-start;
+            }
+            
+            .step-card {
+                width: 100%;
+                margin-left: 60px;
+            }
+            
+            .step-number {
+                left: 30px;
+                top: 30px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Crisis Communications Escalation Protocol</h1>
+            <p>Four-Step Response Timeline</p>
+        </div>
+
+        <div class="timeline">
+            <div class="step">
+                <div class="step-content">
+                    <div class="step-card">
+                        <div class="when">Within the first 10 minutes</div>
+                        <div class="who">First Point of Notification:<br>Communications Lead</div>
+                        <div class="what">
+                            <strong>What to communicate:</strong><br>
+                            • Nature of incident<br>
+                            • Parties involved<br>
+                            • Parties addressed
+                        </div>
+                    </div>
+                    <div class="step-number">1</div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-content">
+                    <div class="step-card">
+                        <div class="when">Within the first 15-20 minutes</div>
+                        <div class="who">Second Point of Notification:<br>Project Lead</div>
+                        <div class="what">
+                            <strong>What to communicate:</strong><br>
+                            • Nature of incident<br>
+                            • Parties involved<br>
+                            • Parties addressed<br>
+                            • Potential response based on protocol
+                        </div>
+                    </div>
+                    <div class="step-number">2</div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-content">
+                    <div class="step-card">
+                        <div class="when">Within the first 30 minutes</div>
+                        <div class="who">Third Point of Notification:<br>Authorized Party of the Partner Organization Addressed</div>
+                        <div class="what">
+                            <strong>What to communicate:</strong><br>
+                            • Summary of incident<br>
+                            • Potential response based on protocol<br>
+                            • Action needed on their behalf
+                        </div>
+                    </div>
+                    <div class="step-number">3</div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-content">
+                    <div class="step-card">
+                        <div class="when">Within the first 45 minutes to one hour</div>
+                        <div class="who">Fourth Point of Notification:<br>Representatives of Political Partners</div>
+                        <div class="what">
+                            <strong>What to communicate:</strong><br>
+                            • Summary of incident<br>
+                            • Potential response based on protocol<br>
+                            • Official statements for press or social media ready for approval and publication
+                        </div>
+                        <div class="severity-note">
+                            Depending on severity of scenario
+                        </div>
+                    </div>
+                    <div class="step-number">4</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
